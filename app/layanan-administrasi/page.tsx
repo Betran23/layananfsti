@@ -118,6 +118,7 @@ const LayananAdministrasiPage = () => {
         {
           title: language === 'en' ? "Internship" : "Magang",
           items: [
+            { text: language === 'en' ? "Internship Registration (Supervisor Assignment)" : "Pendaftaran Magang (Dosen Pembimbing)", url: "https://docs.google.com/forms/d/e/1FAIpQLSdq1GExnTNwAodG_NbZTskZE0SUZDycsArf7_2ybU2Qa61R4w/viewform" },
             { text: language === 'en' ? "Internship Introduction Registration" : "Pendaftaran Pengantar Magang", url: "https://docs.google.com/forms/d/e/1FAIpQLSevJWaWZJ7sBEqRtr2DQpPvQ2U8h7-Bo3LzZKB40Lt5-WZ6og/viewform" },
             { text: language === 'en' ? "Internship Results Seminar Registration" : "Pendaftaran Seminar Hasil Magang", url: "https://forms.gle/gWQLGqz3GXpYXJrXA" },
             { text: language === 'en' ? "Upload Student Results Form" : "Upload Formulir Hasil Mahasiswa", url: "https://docs.google.com/forms/d/e/1FAIpQLSfdRvocwHRo7F1EPPNjZVMYEK8oQzRlLB4WPx5Cx-8kCjphpw/viewform?usp=preview" }

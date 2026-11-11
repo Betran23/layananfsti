@@ -87,6 +87,7 @@ export const layanan: Layanan[] = [
   L({ id: 'upload-hasil', nama: 'Upload Formulir Hasil Mahasiswa', ringkas: 'Unggah formulir hasil seminar/sidang (KP, magang, dan TA).', url: 'https://docs.google.com/forms/d/e/1FAIpQLSfdRvocwHRo7F1EPPNjZVMYEK8oQzRlLB4WPx5Cx-8kCjphpw/viewform', tipe: 'formulir' }),
 
   // ───────────── S1 · Akademik · Magang
+  L({ id: 'magang-dosbing', nama: 'Pendaftaran Magang (Dosen Pembimbing)', ringkas: 'Pendaftaran magang untuk mendapatkan dosen pembimbing (formulir sama dengan pendaftaran KP).', url: 'https://docs.google.com/forms/d/e/1FAIpQLSdq1GExnTNwAodG_NbZTskZE0SUZDycsArf7_2ybU2Qa61R4w/viewform', tipe: 'formulir' }),
   L({ id: 'magang-pengantar', nama: 'Pendaftaran Pengantar Magang', ringkas: 'Pengajuan surat pengantar magang.', url: 'https://docs.google.com/forms/d/e/1FAIpQLSevJWaWZJ7sBEqRtr2DQpPvQ2U8h7-Bo3LzZKB40Lt5-WZ6og/viewform', tipe: 'formulir' }),
   L({ id: 'magang-seminar', nama: 'Pendaftaran Seminar Hasil Magang', ringkas: 'Pendaftaran seminar hasil magang.', url: 'https://forms.gle/gWQLGqz3GXpYXJrXA', tipe: 'formulir' }),
 
@@ -157,7 +158,7 @@ export const pintu: Pintu[] = [
           { nama: 'Legalisasi', layanan: ['legalisasi'] },
           { nama: 'Perubahan Mata Kuliah & FRS', layanan: ['form-perubahan-matkul', 'form-permohonan-matkul', 'form-terlambat-frs', 'form-hapus-frs', 'kumpul-perubahan-frs'] },
           { nama: 'Kerja Praktik', layanan: ['kp-daftar', 'kp-sebelum', 'kp-sesudah', 'kp-seminar', 'upload-hasil'] },
-          { nama: 'Magang', layanan: ['magang-pengantar', 'magang-seminar', 'upload-hasil'] },
+          { nama: 'Magang', layanan: ['magang-dosbing', 'magang-pengantar', 'magang-seminar', 'upload-hasil'] },
           { nama: 'Tugas Akhir', layanan: ['ta-sempro', 'upload-hasil', 'ta-semhas', 'ta-sidang', 'ta-suket-sidang', 'ta-tanda-terima'] },
           { nama: 'MBKM', layanan: ['mbkm-daftar', 'mbkm-seminar'] },
         ],
