@@ -1,0 +1,85 @@
+%% PROBIS UTAMA - Layanan Administrasi FSTI ITK (end-to-end)
+%% Sumber: data/standar.ts (alurUmum, cabangPerbaikan), data/panduan.ts, data/layanan.ts,
+%%         components/tracking/TrackingView.tsx, apps-script/tracking-api/Tracking.gs
+flowchart TD
+    MULAI(["Mulai: Pemohon butuh layanan administrasi"])
+
+    subgraph PEMOHON["Pemohon (Mahasiswa S1 / Mahasiswa S2 MMT / Dosen)"]
+        P1["Buka Portal Layanan FSTI"]
+        P2{"Cara mencari layanan?"}
+        P3["Ketik kebutuhan di kotak pencarian<br/>(mis. 'aktif studi', 'sidang')"]
+        P4{"Pilih pintu layanan"}
+        P4a["Pintu 01 - Layanan S1"]
+        P4b["Pintu 02 - Layanan S2 (MMT)"]
+        P4c["Pintu 03 - Layanan Dosen"]
+        P5["Pilih kelompok & bagian<br/>(Akademik, Keuangan, Kemahasiswaan, Humas, Persuratan, dst.)"]
+        P6["Buka Detail layanan di Katalog<br/>(persyaratan, estimasi waktu, hasil, SOP)"]
+        P7["Siapkan persyaratan<br/>(berkas, tanda tangan)"]
+        P8{"Tipe layanan?"}
+        P9["Unduh template<br/>(Google Docs/Sheets), isi & tandatangani"]
+        P10["Isi & kirim formulir online<br/>(Google Form, wajib isi NIM/NIP)"]
+        P11["Buka sistem informasi ITK<br/>(SIAKAD, SIMPAS, SIPEKA, KULIAH, SIMHKI, SISTER, Open Data)"]
+        P12["Buka folder Google Drive<br/>(Inisiasi Kerja Sama, Kumpulan SK)"]
+        P13["Unggah template terisi lewat<br/>formulir pengumpulan (mis. Perubahan FRS)"]
+        P14["Cek Status di menu /tracking<br/>(masukkan NIM/NIP)"]
+        P15["Baca catatan admin,<br/>perbaiki data/berkas"]
+        P16{"Cara ambil hasil?"}
+        P17["Unduh dokumen hasil<br/>lewat tombol di Cek Status"]
+        P18["Ambil langsung di ruang B110"]
+        P19["Isi Survei Kepuasan"]
+        P20["Hubungi admin via WhatsApp layanan<br/>/ email fsti@itk.ac.id"]
+    end
+
+    subgraph SISTEM["Sistem (Google Form & Spreadsheet Tracking)"]
+        S1["Jawaban formulir tersimpan sebagai baris baru<br/>di sheet layanan (nama sheet = nama layanan)"]
+        S2["Kolom status masih kosong<br/>= 'Menunggu verifikasi'"]
+    end
+
+    subgraph ADMIN["Admin FSTI"]
+        A1["Verifikasi kelengkapan &<br/>keabsahan data permohonan"]
+        A2{"Berkas sesuai?"}
+        A3["Isi status 'Tidak sesuai / Ditolak'<br/>+ keterangan perbaikan"]
+        A4{"Permohonan ganda?"}
+        A5["Tandai status 'Double / Duplikat'"]
+        A6["Ubah status menjadi 'Diproses'<br/>(susun surat / dokumen)"]
+        A8["Unggah dokumen hasil ke Google Drive,<br/>tempel tautan / nomor di kolom hasil"]
+        A9["Ubah status menjadi 'Selesai / Done'"]
+    end
+
+    subgraph PIMPINAN["Pimpinan Fakultas (Dekan / Wakil Dekan)"]
+        D1["Tanda tangan / pengesahan dokumen"]
+    end
+
+    SELESAI(["Selesai"])
+
+    MULAI --> P1 --> P2
+    P2 -- "Pencarian" --> P3 --> P6
+    P2 -- "Telusuri menu" --> P4
+    P4 --> P4a & P4b & P4c
+    P4a --> P5
+    P4b --> P5
+    P4c --> P5
+    P5 --> P6 --> P7 --> P8
+
+    P8 -- "formulir" --> P10
+    P8 -- "template" --> P9 --> P13 --> S1
+    P8 -- "tautan" --> P11 --> SELESAI
+    P8 -- "folder" --> P12 --> SELESAI
+
+    P10 --> S1 --> S2 --> A1 --> A2
+    A2 -- "Tidak" --> A3 --> P14
+    A2 -- "Ya" --> A4
+    A4 -- "Ya" --> A5 --> P14
+    A4 -- "Tidak" --> A6 --> D1 --> A8 --> A9 --> P14
+
+    P14 --> CS{"Status permohonan?"}
+    CS -- "Menunggu verifikasi / Diproses" --> TUNGGU{"Lebih dari 3 hari kerja<br/>tanpa perubahan?"}
+    TUNGGU -- "Tidak" --> P14
+    TUNGGU -- "Ya" --> P20 --> P14
+    CS -- "Ditolak / perlu perbaikan" --> P15 --> P10
+    CS -- "Ganda" --> SELESAI
+    CS -- "Tidak ditemukan" --> P20
+    CS -- "Selesai" --> P16
+    P16 -- "Online" --> P17 --> P19
+    P16 -- "Offline" --> P18 --> P19
+    P19 --> SELESAI

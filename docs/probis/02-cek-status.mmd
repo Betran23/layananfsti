@@ -1,0 +1,72 @@
+%% SUB-PROSES: Cek Status & Unduh Dokumen Hasil
+%% Sumber: components/tracking/TrackingView.tsx, app/api/tracking/route.ts,
+%%         app/api/tracking/berkas/route.ts, lib/tracking.ts, apps-script/tracking-api/Tracking.gs
+flowchart TD
+    MULAI(["Pemohon membuka menu Cek Status (/tracking)"])
+
+    subgraph WEB["Halaman Cek Status (Browser)"]
+        W1{"Pilih jenis pemohon"}
+        W1a["Tab Mahasiswa (NIM)"]
+        W1b["Tab Dosen (NIP)"]
+        W2["Masukkan NIM/NIP yang sama<br/>dengan yang diisi di formulir"]
+        W3["Klik Cari - kirim POST /api/tracking"]
+        W9["Tampilkan daftar permohonan:<br/>layanan, tanggal, status, tahapan<br/>(Diterima - Diverifikasi - Diproses - Selesai),<br/>catatan admin, nomor/tautan hasil"]
+        W10["Tampilkan pesan galat +<br/>tombol WhatsApp layanan"]
+        W11["Klik 'Buka dokumen hasil'<br/>- POST /api/tracking/berkas"]
+        W12["File terunduh ke perangkat pemohon"]
+    end
+
+    subgraph API["Server Portal (Next.js API)"]
+        R1{"Lebih dari 15 percobaan / 10 menit<br/>dari IP yang sama?"}
+        R2{"Format NIM/NIP valid?<br/>NIM: 6-12 digit · NIP: 6-25 karakter"}
+        R3{"URL Apps Script & secret<br/>sudah dikonfigurasi?"}
+        R4["Panggil Apps Script (aksi: cari)<br/>+ secret, timeout 55 detik"]
+        U1{"Lebih dari 30 unduhan / 10 menit?"}
+        U2{"NIM/NIP & ID berkas valid?"}
+        U3["Panggil Apps Script (aksi: unduh)"]
+        U4["Teruskan file ke browser<br/>(Content-Disposition: attachment)"]
+    end
+
+    subgraph GAS["Google Apps Script Tracking.gs (baca saja)"]
+        G1{"Secret cocok?"}
+        G2{"Ada di cache (3 menit)?"}
+        G3["Pindai setiap sheet spreadsheet utama<br/>(lewati sheet TOTAL & sheet tanpa kolom NIM/NIP)"]
+        G4["Cari di indeks arsip<br/>(dibangun otomatis tiap 4 jam, cache 6 jam)"]
+        G5["Gabungkan hasil, buang baris ganda<br/>(spreadsheet utama didahulukan)"]
+        G6["Petakan status dari kolom status:<br/>kosong = Menunggu · 'selesai/done' = Selesai<br/>'tidak/tolak' = Ditolak · 'double/duplikat/ganda' = Ganda<br/>lainnya = Diproses"]
+        G7["Kirim hanya: layanan, tanggal, status,<br/>keterangan admin, tautan/nomor hasil (maks. 60)"]
+        G8{"Data ditemukan?"}
+        H1{"ID file tercantum di kolom hasil<br/>milik NIM/NIP tersebut?"}
+        H2{"Ukuran file kurang dari 4 MB?"}
+        H3["Ambil file dari Drive (akun admin),<br/>kirim base64"]
+    end
+
+    MULAI --> W1
+    W1 --> W1a --> W2
+    W1 --> W1b --> W2
+    W2 --> W3 --> R1
+    R1 -- "Ya (429)" --> W10
+    R1 -- "Tidak" --> R2
+    R2 -- "Tidak (400)" --> W10
+    R2 -- "Ya" --> R3
+    R3 -- "Belum (503)" --> W10
+    R3 -- "Sudah" --> R4 --> G1
+    R4 -. "Tidak merespons (502)" .-> W10
+    G1 -- "Tidak (403)" --> W10
+    G1 -- "Ya" --> G2
+    G2 -- "Ya" --> G8
+    G2 -- "Tidak" --> G3 --> G4 --> G5 --> G6 --> G8
+    G8 -- "Tidak (404)" --> W10
+    G8 -- "Ya" --> G7 --> W9
+
+    W9 --> ADA{"Status Selesai &<br/>ada dokumen hasil?"}
+    ADA -- "Tidak" --> SELESAI(["Selesai / pantau lagi nanti"])
+    ADA -- "Ya" --> W11 --> U1
+    U1 -- "Ya (429)" --> W10
+    U1 -- "Tidak" --> U2
+    U2 -- "Tidak (400)" --> W10
+    U2 -- "Ya" --> U3 --> H1
+    H1 -- "Tidak (404)" --> W10
+    H1 -- "Ya" --> H2
+    H2 -- "Tidak (413) - ambil di B110" --> W10
+    H2 -- "Ya" --> H3 --> U4 --> W12 --> SELESAI

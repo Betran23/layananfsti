@@ -1,0 +1,49 @@
+%% PETA LAYANAN: Pintu - Kelompok - Bagian - Layanan
+%% Sumber: data/layanan.ts (pintu & layanan). Label [F]=formulir, [T]=template, [L]=tautan sistem, [D]=folder Drive
+flowchart LR
+    PORTAL(["Portal Layanan FSTI"])
+
+    PORTAL --> S1["01 - Layanan S1<br/>(Mahasiswa Sarjana)"]
+    PORTAL --> S2["02 - Layanan S2<br/>(Mahasiswa MMT)"]
+    PORTAL --> DS["03 - Layanan Dosen"]
+
+    %% ===== S1 =====
+    S1 --> S1A["Akademik"]
+    S1 --> S1K["Keuangan"]
+    S1 --> S1M["Kemahasiswaan"]
+    S1 --> S1H["Humas"]
+
+    S1A --> B1["Surat & Dokumen Akademik"]
+    B1 --> B1L["[F] Surat Pengantar<br/>[F] Surat Ket. Aktif Studi<br/>[F] Surat Ket. Lulus (SKL)<br/>[F] Dokumen Akademik (Transkrip, KHS, FRS)<br/>[F] Dispensasi Perkuliahan<br/>[F] Pengunduran Diri<br/>[T] Template Formulir Akademik"]
+    S1A --> B2["Legalisasi"]
+    B2 --> B2L["[F] Legalisasi Dokumen"]
+    S1A --> B3["Perubahan Mata Kuliah & FRS"]
+    B3 --> B3L["[T] Form Perubahan Mata Kuliah<br/>[T] Form Permohonan Mata Kuliah<br/>[T] Form Terlambat Perwalian/FRS<br/>[T] Form Penghapusan FRS<br/>[F] Pengumpulan Form Perubahan FRS"]
+    S1A --> B4["Kerja Praktik"]
+    B4 --> B4L["[F] Pendaftaran KP<br/>[F] Pendaftaran Sebelum Diterima KP<br/>[F] Pendaftaran Setelah Diterima KP<br/>[F] Pendaftaran Seminar KP<br/>[F] Upload Formulir Hasil"]
+    S1A --> B5["Magang"]
+    B5 --> B5L["[F] Pendaftaran Magang (Dosbing)<br/>[F] Pendaftaran Pengantar Magang<br/>[F] Pendaftaran Seminar Hasil Magang<br/>[F] Upload Formulir Hasil"]
+    S1A --> B6["Tugas Akhir"]
+    B6 --> B6L["[F] Seminar Proposal TA<br/>[F] Upload Formulir Hasil<br/>[F] Seminar Hasil TA<br/>[F] Sidang TA<br/>[F] Surat Ket. Sidang TA<br/>[F] Tanda Terima Berkas TA"]
+    S1A --> B7["MBKM"]
+    B7 --> B7L["[F] Pendaftaran MBKM FSTI<br/>[F] Seminar Hasil / Laporan Akhir MBKM"]
+
+    S1K --> B8L["[F] Keringanan UKT<br/>[F] Pengajuan Uang Muka Kegiatan"]
+    S1M --> B9L["[F] Surat Rekomendasi Kegiatan/Beasiswa<br/>[F] Nomor Sertifikat Kegiatan<br/>[F] Tanda Tangan (TTD) Dekanat<br/>[F] Surat Tugas Mahasiswa"]
+    S1H --> B10L["[F] Upload Feed Instagram FSTI<br/>[F] Upload Konten TikTok FSTI<br/>[F] Upload Konten Website Profil FSTI"]
+
+    %% ===== S2 =====
+    S2 --> S2A["Akademik"]
+    S2A --> C1L["[F] Permohonan Surat Pascasarjana (MMT)<br/>[F] Surat Ket. Aktif Studi S2 (MMT)"]
+
+    %% ===== DOSEN =====
+    DS --> D1["Persuratan"]
+    D1 --> D1L["[F] Pengajuan Surat Tugas<br/>[F] Pengesahan Dekan<br/>[F] Pengajuan SK Rektor<br/>[F] Surat Keterangan Kerja<br/>[F] Surat Ket. Cek Plagiasi"]
+    DS --> D2["Keuangan"]
+    D2 --> D2L["[F] Pengajuan Uang Muka Kegiatan"]
+    DS --> D3["Sarana & Kerja Sama"]
+    D3 --> D3L["[F] Peminjaman Sarana & Prasarana ITK<br/>[D] Inisiasi Kerja Sama"]
+    DS --> D4["Dokumen & Template"]
+    D4 --> D4L["[T] Template Formulir Cuti<br/>[T] Template Formulir KP4<br/>[D] Kumpulan SK Akademik & Non-Akademik"]
+    DS --> D5["Sistem Informasi"]
+    D5 --> D5L["[L] SIAKAD · SIMPAS · SIPEKA · KULIAH<br/>[L] SIMHKI · SISTER · Open Data FSTI"]

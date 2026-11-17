@@ -1,0 +1,62 @@
+%% SUB-PROSES: Survei Kepuasan, Rekap Dashboard & Monitoring Admin
+%% Sumber: components/survei/SurveiView.tsx, app/api/survey-proxy/route.ts, lib/rekap.ts,
+%%         data/dashboard.ts, app/api/kunjungan/route.ts, lib/kunjungan.ts,
+%%         apps-script/tracking-*/Dashboard.gs
+flowchart TD
+    subgraph SURVEI["A. Survei Kepuasan"]
+        SV0(["Layanan selesai"])
+        SV1{"Pilih kategori responden"}
+        SV1a["Mahasiswa"]
+        SV1b["Dosen"]
+        SV1c["Mitra - Kinerja Mahasiswa KP"]
+        SV1d["Mitra - Pengguna FSTI ITK"]
+        SV2["Isi & kirim survei"]
+        SV3["Server portal meneruskan ke<br/>Apps Script survei (/api/survey-proxy)"]
+        SV4["Jawaban tersimpan di spreadsheet survei"]
+        SV5["Tim mutu mengolah hasil menjadi<br/>IKM & jumlah responden per semester"]
+        SV6["Admin mengisi data/dashboard.ts<br/>(kepuasan per semester)"]
+        SV0 --> SV1
+        SV1 --> SV1a --> SV2
+        SV1 --> SV1b --> SV2
+        SV1 --> SV1c --> SV2
+        SV1 --> SV1d --> SV2
+        SV2 --> SV3 --> SV4 --> SV5 --> SV6
+    end
+
+    subgraph REKAP["B. Dashboard Publik (/dashboard)"]
+        RK1(["Pengunjung membuka Dashboard"])
+        RK2{"Cache rekap masih berlaku<br/>(ISR 1 jam)?"}
+        RK3["Panggil Apps Script mahasiswa & dosen<br/>(aksi: rekap)"]
+        RK4["Apps Script menghitung per semester<br/>(Ganjil: Agu-Jan, Genap: Feb-Jul):<br/>total, status, per bulan, per prodi<br/>- tanpa nama/NIM/NIP"]
+        RK5["Gabungkan rekap mahasiswa + dosen"]
+        RK6["Tampilkan: total permohonan, komposisi status,<br/>tren bulanan, per prodi, IKM survei"]
+        RK1 --> RK2
+        RK2 -- "Ya" --> RK6
+        RK2 -- "Tidak" --> RK3 --> RK4 --> RK5 --> RK6
+    end
+
+    subgraph KUNJ["C. Penghitung Kunjungan"]
+        K1(["Sesi browser baru"])
+        K2["POST /api/kunjungan (sekali per sesi)"]
+        K3{"Lebih dari 10 panggilan / 10 menit<br/>dari IP yang sama?"}
+        K4["Catat +1 di Redis:<br/>total, bulan ini, hari ini (WITA)"]
+        K5["Hanya baca angka"]
+        K6["Tampilkan jumlah kunjungan di footer"]
+        K1 --> K2 --> K3
+        K3 -- "Tidak" --> K4 --> K6
+        K3 -- "Ya" --> K5 --> K6
+    end
+
+    subgraph MON["D. Monitoring Admin (di Spreadsheet)"]
+        M1(["Admin membuka spreadsheet tracking"])
+        M2["Menu Dashboard - Buka Dashboard"]
+        M3{"Password benar?"}
+        M4["Rekap per sheet layanan & jenis permohonan<br/>(baca saja, tidak mengubah data)"]
+        M5["Admin memprioritaskan antrean<br/>yang masih Menunggu / Diproses"]
+        M1 --> M2 --> M3
+        M3 -- "Tidak" --> M2
+        M3 -- "Ya" --> M4 --> M5
+    end
+
+    SV6 -. "data IKM" .-> RK6
+    M5 -. "update status di spreadsheet" .-> RK4
