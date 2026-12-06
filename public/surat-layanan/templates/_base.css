@@ -1,0 +1,54 @@
+/* ===== Dasar bersama semua surat (diukur dari PDF contoh) =====
+   A4, Times New Roman 12pt, margin kiri 25,4 mm. Margin lain diatur
+   per surat lewat variabel --w (lebar isi) dan margin-top tiap blok. */
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Times New Roman","Liberation Serif",Tinos,serif;font-size:12pt;line-height:1.15;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+b,.b{font-weight:bold}
+.u{text-decoration:underline}
+p{margin:0;text-align:justify}
+
+/* Halaman. Tinggi 296,5mm (bukan 297) supaya tidak melahirkan halaman kosong. */
+.page{position:relative;width:210mm;height:296.5mm;padding:44.8mm 0 0 25.4mm;overflow:hidden;break-after:page;page-break-after:always}
+.page:last-child{break-after:auto;page-break-after:auto}
+.page.tanpa-kop{padding-top:26.2mm}
+.isi{width:var(--w,167.6mm)}
+
+/* KOP: logo 29,4x31,0 mm di (22,2 ; 9,1); teks kop baris pertama di y = 7,6 mm;
+   garis 1,56pt di y = 44,22 mm, membentang x = 22,6 -> 202,8 mm. */
+.kop{position:absolute;left:0;top:0;width:210mm;height:45mm}
+.kop img{position:absolute;left:22.2mm;top:9.1mm;width:29.4mm;height:31mm}
+.kop .teks{position:absolute;top:7.6mm;left:115.7mm;width:max-content;transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.15}
+.kop.en .teks{left:123.2mm}
+.kop .b14{font-size:14pt}
+.kop .b12{font-size:12pt}
+.kop .tebal{font-weight:bold}
+.kop .garis{position:absolute;left:22.6mm;top:44.22mm;width:180.2mm;height:0;border-top:1.56pt solid #000}
+
+/* Baris "label : nilai". Lebar kolom label = --lab (letak titik dua). */
+.kv{display:grid;grid-template-columns:var(--lab,25.4mm) 1fr;white-space:nowrap}
+.kv.t{padding-top:2.8pt}   /* baris data ala tabel tanpa border: pitch 16,6pt */
+
+/* Nomor / Hal / tanggal (tanggal rata kanan sampai x = 192,5 mm) */
+.meta{width:167.1mm;display:flex;justify-content:space-between;margin-top:15.15pt;line-height:15.9pt}
+.meta .tgl{font-weight:bold;white-space:nowrap}
+.yth{line-height:15.9pt}
+
+.judul{text-align:center;transform:translateX(var(--shift,0mm))}
+
+/* Tabel bergaris */
+.tbl{border-collapse:collapse;table-layout:fixed}
+.tbl th,.tbl td{border:.75pt solid #000;padding:.9mm 1.9mm;line-height:15.9pt;vertical-align:middle;font-weight:bold;text-align:center;overflow-wrap:break-word}
+.tbl td.l{text-align:left}
+.tbl td.no{font-weight:normal}
+.tbl tr{height:var(--rh,7.8mm)}
+
+/* Tanda tangan: mulai x = 97,9 mm */
+.ttd{margin-left:72.5mm;white-space:nowrap;line-height:13.8pt}
+.ttd .nama{margin-top:var(--name-gap,44.7pt);line-height:var(--name-lh,15.9pt)}
+.ttd .nip{line-height:var(--name-lh,15.9pt)}
+
+/* Kolom No (sempit) tanpa padding; kolom NIM dibuat longgar agar 8 digit (16,9 mm) tidak terpotong */
+.tbl th:first-child,.tbl td:first-child{padding-left:0;padding-right:0}
+.tbl th:nth-child(3),.tbl td:nth-child(3){padding-left:.4mm;padding-right:.4mm}

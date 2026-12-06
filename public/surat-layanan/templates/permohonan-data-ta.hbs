@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Permohonan Data Tugas Akhir</title>
+<style>
+{{{baseCss}}}
+.page{--w:162.6mm;--name-gap:51.7pt;--name-lh:13.8pt}
+.meta .kv + .kv{margin-top:2.2pt}
+.yth{margin-top:25.5pt}
+.p1,.p2,.p3,.p4,.rows,.judul-ta{line-height:13.8pt}
+.p1{margin-top:28.45pt}
+.rows{margin-top:11.1pt;--lab:38.1mm}
+.judul-ta{--lab:38.1mm}
+.p2{margin-top:14pt}
+.p3{margin-top:13.7pt}
+.p4{margin-top:13.8pt}
+.ttd{margin-top:27.7pt}
+</style></head><body>
+<div class="page">
+  {{> kop-id}}
+  <div class="isi">
+    <div class="meta">
+      <div>
+        <div class="kv"><span>Nomor</span><span>: <b>{{nomor}}</b></span></div>
+        <div class="kv"><span>Hal</span><span>: Permohonan Data untuk Tugas Akhir</span></div>
+      </div>
+      <div class="tgl">{{tanggal}}</div>
+    </div>
+
+    <div class="yth"><div>Yth. <b>{{mitra}}</b></div><div><b>{{br alamat}}</b></div></div>
+
+    <p class="p1">Sehubungan dengan kebutuhan data dalam penyusunan tugas akhir mahasiswa, kami dari Fakultas Sains dan Teknologi Informasi (FSTI), Institut Teknologi Kalimantan (ITK), dengan ini menerangkan bahwa :</p>
+
+    <div class="rows">
+      {{> row l="Nama" v=peserta.nama b=true t=true}}
+      {{> row l="NIM" v=peserta.nim b=true t=true}}
+      {{> row l="Program Studi" v=peserta.prodi b=true t=true}}
+      {{> row l="Jurusan" v=peserta.jurusan b=true t=true}}
+      {{> row l="No Hp" v=peserta.hp b=true t=true}}
+      {{> row l="Email" v=peserta.email b=true t=true}}
+    </div>
+    <div class="judul-ta">{{> row l="Judul TA" v=peserta.judulTA b=true}}</div>
+
+    <p class="p2">adalah mahasiswa Fakultas Sains dan Teknologi Informasi ITK yang akan melaksanakan pengumpulan data di <b>{{mitraTA}}</b> selama <b>{{totalBulan}}</b> bulan terhitung pada tanggal <b>{{tanggalPelaksanaan}}</b> untuk keperluan data tugas akhir atas nama yang bersangkutan.</p>
+    <p class="p3">Selanjutnya mohon kesediaan Bapak/Ibu untuk dapat diberikan izin dan bantuan data yang dimaksud.</p>
+    <p class="p4">Demikian surat permohonan ini kami sampaikan, atas kerjasama dan perhatian yang diberikan kami sampaikan terimakasih.</p>
+
+    {{> ttd tanggal=false jabatan=pejabat.jabatan nipLabel="NIP."}}
+  </div>
+</div>
+</body></html>

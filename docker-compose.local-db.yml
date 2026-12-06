@@ -1,0 +1,24 @@
+# Alternatif: pakai PostgreSQL LOKAL (yang sudah kamu pakai sekarang),
+# bukan container db bawaan docker-compose.yml.
+#
+# Jalankan:
+#   docker compose -f docker-compose.local-db.yml up -d --build
+#
+# Catatan: di dalam container, "localhost" menunjuk container itu sendiri.
+# PostgreSQL di host Windows diakses lewat host.docker.internal.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env}@host.docker.internal:5432/fsti_layanan
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET wajib diisi di .env (min 32 karakter)}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads_data:/app/uploads
+
+volumes:
+  uploads_data:

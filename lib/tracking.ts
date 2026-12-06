@@ -17,7 +17,8 @@ const GAS_URL: Record<Jenis, string | undefined> = {
 };
 
 const POLA_ID: Record<Jenis, RegExp> = {
-  mahasiswa: /^\d{6,12}$/,
+  // NIM (6-12 digit) atau nomor tiket internal, mis. FSTI-AKTIF-20261015-001
+  mahasiswa: /^(\d{6,12}|FSTI-[A-Z]+-\d{8}-\d{3})$/,
   dosen: /^[0-9A-Za-z.\-]{6,25}$/,
 };
 
@@ -44,7 +45,7 @@ export function bacaPemohon(body: { jenis?: string; id?: string }): { jenis: Jen
   const jenis: Jenis | null = body.jenis === 'dosen' ? 'dosen' : body.jenis === 'mahasiswa' ? 'mahasiswa' : null;
   const id = String(body.id || '').replace(/\s+/g, '');
   if (!jenis) return { galat: 'Permintaan tidak valid.' };
-  if (!POLA_ID[jenis].test(id)) return { galat: jenis === 'mahasiswa' ? 'NIM tidak valid.' : 'NIP tidak valid.' };
+  if (!POLA_ID[jenis].test(id)) return { galat: jenis === 'mahasiswa' ? 'NIM atau nomor tiket tidak valid.' : 'NIP tidak valid.' };
   return { jenis, id };
 }
 

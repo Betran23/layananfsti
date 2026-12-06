@@ -51,3 +51,10 @@ NEXT_PUBLIC_GOOGLE_API_KEY=your_google_api_key_here
 
 # Data export spreadsheet (berisi data pribadi mahasiswa)
 *.xlsx
+
+# lampiran KP runtime
+/uploads
+/dev.log
+
+# hasil kompilasi seed untuk Docker
+/seed-dist

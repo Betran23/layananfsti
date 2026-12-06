@@ -1,0 +1,14 @@
+{
+  "nomor": "3456/IT10.1/AK.05/2026",
+  "tanggal": "5 Desember 2026",
+  "mitra": "Kepala PT. Contoh Mitra",
+  "alamat": "Jl. Contoh No. 1, Balikpapan, Kalimantan Timur",
+  "peserta": [
+    { "nama": "Betran", "nim": "10231023", "prodi": "Sistem Informasi", "jurusan": "Teknik Elektro, Informatika, dan Bisnis (JTEIB)" }
+  ],
+  "mataKuliah": "Sistem Informasi Manajemen",
+  "totalBulan": "1 (satu)",
+  "tanggalPelaksanaan": "4 - 31 Januari 2027",
+  "judul": "Analisis Proses Bisnis Pengadaan Barang",
+  "lampiran": ["Struktur organisasi perusahaan", "Alur proses pengadaan barang", "Dokumen SOP pengadaan", "Data transaksi pengadaan 2025"]
+}

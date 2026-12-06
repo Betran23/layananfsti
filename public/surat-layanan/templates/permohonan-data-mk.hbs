@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Permohonan Data Tugas Mata Kuliah</title>
+<style>
+{{{baseCss}}}
+/* ---- halaman 1: surat ---- */
+.hal1{--w:168.3mm;--name-gap:40.95pt;--name-lh:15.9pt}
+.hal1 .yth{margin-top:25.5pt}
+.hal1 .a{margin-top:26.75pt;line-height:13.8pt}
+.hal1 .tbl{margin-top:9.5pt;--rh:8.9mm}
+.hal1 .b2{margin-top:16.4pt;line-height:13.8pt}
+.hal1 .b3{margin-top:6pt;line-height:13.8pt}
+.hal1 .b4{margin-top:6.1pt;line-height:13.8pt}
+.hal1 .ttd{margin-top:11.8pt}
+/* ---- halaman 2: lampiran (tanpa kop, mulai y = 26,5 mm) ---- */
+.hal2{--w:167.2mm}
+.hal2 .lamp{line-height:15.5pt}
+.hal2 .judul{margin-top:13.7pt;--shift:-4mm;line-height:15.9pt;font-weight:bold}
+.hal2 .tbl{margin-top:15.25pt;--rh:8.85mm}
+.reg{font-weight:normal}
+</style></head><body>
+<div class="page hal1">
+  {{> kop-id}}
+  <div class="isi">
+    <div class="meta">
+      <div>
+        <div class="kv"><span>Nomor</span><span>: <b>{{nomor}}</b></span></div>
+        <div class="kv"><span>Hal</span><span>: Permohonan Data untuk Tugas Mata Kuliah</span></div>
+      </div>
+      <div class="tgl">{{tanggal}}</div>
+    </div>
+
+    <div class="yth"><div>Yth. <b>{{mitra}}</b></div><div><b>{{br alamat}}</b></div></div>
+
+    <p class="a">Sehubungan dengan kebutuhan data dalam penyusunan tugas mata kuliah mahasiswa, dengan ini menerangkan bahwa :</p>
+
+    <table class="tbl" style="width:165.6mm">
+      <colgroup><col style="width:9.7mm"><col style="width:46.6mm"><col style="width:21.8mm"><col style="width:34.3mm"><col style="width:53.2mm"></colgroup>
+      <tr><th>No</th><th>Nama</th><th>NIM</th><th>Program Studi</th><th>Jurusan</th></tr>
+      {{#each peserta}}
+      <tr><td class="no">{{inc @index}}.</td><td class="l">{{nama}}</td><td>{{nim}}</td><td>{{prodi}}</td><td>{{jurusan}}</td></tr>
+      {{/each}}
+    </table>
+
+    <p class="b2">adalah mahasiswa Fakultas Sains dan Teknologi Informasi ITK yang akan melaksanakan pengumpulan data mata kuliah <b>{{mataKuliah}}</b> selama <b>{{totalBulan}}</b> bulan pada tanggal <b>{{tanggalPelaksanaan}}</b> untuk keperluan data tugas mata kuliah dengan judul: <b>{{judul}}</b> atas nama yang bersangkutan.</p>
+    <p class="b3">Selanjutnya mohon kesediaan Bapak/Ibu untuk dapat diberikan izin dan bantuan data yang dimaksud. Adapun permohonan data yang diperlukan terlampir dalam surat permohonan ini.</p>
+    <p class="b4">Demikian surat permohonan ini kami sampaikan, atas kerjasama dan perhatian yang diberikan kami sampaikan terimakasih.</p>
+
+    {{> ttd tanggal=false jabatan=(concat pejabat.jabatan ",") nipLabel="NIP."}}
+  </div>
+</div>
+
+<div class="page tanpa-kop hal2">
+  <div class="isi">
+    <div class="lamp">
+      <div>Lampiran surat</div>
+      {{> row l="Nomor" v=nomor b=true}}
+      {{> row l="Tanggal" v=tanggal b=true}}
+    </div>
+    <div class="judul">DAFTAR DATA</div>
+    <table class="tbl" style="width:167.2mm">
+      <colgroup><col style="width:10.1mm"><col style="width:157.1mm"></colgroup>
+      <tr><th>No.</th><th>Data yang dibutuhkan</th></tr>
+      {{#each lampiran}}
+      <tr><td class="no">{{inc @index}}.</td><td class="l reg">{{this}}</td></tr>
+      {{/each}}
+    </table>
+  </div>
+</div>
+</body></html>

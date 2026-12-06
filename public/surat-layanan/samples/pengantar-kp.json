@@ -1,0 +1,13 @@
+{
+  "nomor": "6789/IT10.1/AK.05/2026",
+  "tanggal": "5 Desember 2026",
+  "mitra": "Direktur PT. Bintang Indayu Gelimang",
+  "alamat": "Jl. Contoh No. 2, Balikpapan",
+  "balasan": { "nomor": "BIG/045/2026", "tanggal": "20 Juni 2026" },
+  "peserta": [
+    { "nama": "Betran", "nim": "10231023", "prodi": "Sistem Informasi", "jurusan": "Teknik Elektro, Informatika, dan Bisnis (JTEIB)" }
+  ],
+  "mitraKP": "PT. Bintang Indayu Gelimang",
+  "totalBulan": "2 (dua)",
+  "periode": "6 Juli - 11 September 2026"
+}

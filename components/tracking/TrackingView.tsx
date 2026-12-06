@@ -53,9 +53,13 @@ const TrackingView = () => {
   const [dicari, setDicari] = useState('');
   const [galat, setGalat] = useState<{ pesan: string; kode?: string } | null>(null);
 
-  // ?jenis=dosen dibaca di klien agar form tetap dirender di server (tanpa menunggu JavaScript)
+  // ?jenis / ?nim / ?tiket dibaca di klien agar form tetap dirender di server (tanpa menunggu JavaScript)
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('jenis') === 'dosen') setJenis('dosen');
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('jenis') === 'dosen') setJenis('dosen');
+    // Tautan dari halaman sukses formulir: ?nim=... atau ?tiket=...
+    const prefill = q.get('nim') || q.get('tiket') || q.get('id');
+    if (prefill) setId(prefill);
   }, []);
 
   const labelId = jenis === 'mahasiswa' ? 'NIM' : 'NIP';
@@ -297,6 +301,16 @@ const TombolDokumen = ({ url, label, pemohon }: { url: string; label: string; pe
   const berkas = idDrive(url);
   const [muat, setMuat] = useState(false);
   const [galat, setGalat] = useState('');
+
+  // Surat resmi dari sistem internal: halaman dokumen dengan tombol unduh PDF / cetak.
+  if (url.startsWith('/')) {
+    return (
+      <Link href={url} className="tombol-utama py-2">
+        <Download className="h-4 w-4" />
+        Unduh surat resmi{label}
+      </Link>
+    );
+  }
 
   if (!berkas) {
     return (

@@ -1,0 +1,16 @@
+{
+  "bahasa": "both",
+  "nomor": "2345/IT10.1/AK.05/2026",
+  "tanggal": "5 Desember 2026",
+  "semesterBerjalan": "Ganjil",
+  "tahunAkademik": "2026/2027",
+  "peserta": { "nama": "Betran", "nim": "10231023", "prodi": "Sistem Informasi", "jurusan": "Teknik Elektro, Informatika, dan Bisnis (JTEIB)", "angkatan": "2023", "semester": "7 (tujuh)" },
+  "kebutuhan": "persyaratan administrasi beasiswa",
+  "en": {
+    "tanggal": "December 5, 2026",
+    "periode": "Odd Semester 2026/2027",
+    "prodi": "Information Systems",
+    "jurusan": "Electrical, Informatics, and Business Engineering",
+    "kebutuhan": "requirements for a scholarship application"
+  }
+}

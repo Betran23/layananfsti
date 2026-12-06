@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
-import { Search, ArrowUpRight, CornerDownLeft } from 'lucide-react';
+import { Search, ArrowUpRight, ArrowRight, CornerDownLeft } from 'lucide-react';
 import { cariLayanan } from '@/data/layanan';
 import { aksiTipe } from './LayananItem';
 
@@ -89,15 +89,22 @@ const CariLayanan = ({ gelap = false }: { gelap?: boolean }) => {
                       </span>
                     </Link>
                     {i === pilih && <CornerDownLeft className="hidden h-4 w-4 text-ink-3 sm:block" aria-hidden />}
-                    <a
-                      href={l.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="tombol-garis shrink-0 px-3 py-1.5 text-xs"
-                    >
-                      {aksiTipe[l.tipe]}
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    {l.url.startsWith('/') ? (
+                      <Link href={l.url} className="tombol-garis shrink-0 px-3 py-1.5 text-xs">
+                        {aksiTipe[l.tipe]}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    ) : (
+                      <a
+                        href={l.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tombol-garis shrink-0 px-3 py-1.5 text-xs"
+                      >
+                        {aksiTipe[l.tipe]}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                   </div>
                 </li>
               ))}

@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Output mandiri: server + node_modules minimal untuk image Docker kecil.
+  output: 'standalone',
   transpilePackages: ['framer-motion'],
   async redirects() {
     return [

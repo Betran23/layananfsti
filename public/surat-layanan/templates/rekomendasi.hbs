@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Surat Rekomendasi</title>
+<style>
+{{{baseCss}}}
+/* ---- khusus Surat Rekomendasi (semua angka hasil ukur PDF contoh) ---- */
+.page{--w:160.3mm;--name-gap:43.65pt;--name-lh:15.9pt}
+.judul{margin-top:15.75pt;line-height:14.7pt}
+.i1,.i2,.pu,.pd{line-height:15.9pt}
+.i1{margin-top:31.5pt}
+.i2{margin-top:15.7pt}
+.pu{margin-top:15.7pt}
+.pd{margin-top:11.9pt}
+.i1 .kv{--lab:50.8mm}
+.i2 .kv{--lab:50mm}
+.ttd{margin-top:40.95pt}
+</style></head><body>
+<div class="page">
+  {{> kop-id}}
+  <div class="isi">
+    <div class="judul"><div class="b u">SURAT REKOMENDASI</div><div>Nomor: <b>{{nomor}}</b></div></div>
+
+    <div class="i1">
+      <div>Yang bertandatangan di bawah ini :</div>
+      {{> row l="Nama" v=pejabat.nama}}
+      {{> row l="NIP" v=pejabat.nip}}
+      {{> row l="Jabatan" v=pejabat.jabatan}}
+      {{> row l="Fakultas" v="Sains dan Teknologi Informasi"}}
+    </div>
+
+    <div class="i2">
+      <div>dengan ini merekomendasikan mahasiswa yang tersebut dibawah ini :</div>
+      {{> row l="Nama" v=peserta.nama b=true}}
+      {{> row l="NIM" v=peserta.nim b=true}}
+      {{> row l="IPK" v=peserta.ipk b=true}}
+      {{> row l="Program Studi" v=peserta.prodi b=true}}
+      {{> row l="Jurusan" v=peserta.jurusan b=true}}
+    </div>
+
+    <p class="pu">untuk <b>mengikuti {{kebutuhan}}</b> diselenggarakan oleh <b>{{mitraPenyelenggara}}</b> dengan tanggal pendaftaran mulai <b>{{periode}}</b>.</p>
+    <p class="pd">Demikian surat rekomendasi ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
+
+    {{> ttd tanggal=tanggal jabatan=pejabat.jabatan nipLabel="NIP."}}
+  </div>
+</div>
+</body></html>

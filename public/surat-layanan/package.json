@@ -1,0 +1,13 @@
+{
+  "name": "surat-layanan-fsti",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "semua": "node generate.js --semua",
+    "html": "node generate.js --html --semua"
+  },
+  "dependencies": {
+    "handlebars": "^4.7.8",
+    "puppeteer": "^23.0.0"
+  }
+}

@@ -1,0 +1,9 @@
+<div class="ttd">
+  {{#if tanggal}}<div class="b">{{tanggal}}</div>{{/if}}
+  <div>{{jabatan}}</div>
+  <div class="ruang-ttd">
+    {{#if signature}}<img src="{{signature.dataUrl}}" alt="Tanda tangan {{pejabat.nama}}" data-ttd-w="{{signature.widthPercent}}" data-ttd-x="{{signature.offsetXPercent}}" data-ttd-y="{{signature.offsetYPercent}}" style="width:{{signature.widthPercent}}%;left:calc(50% + {{signature.offsetXPercent}}%);bottom:calc(0% - {{signature.offsetYPercent}}%)">{{/if}}
+  </div>
+  <div class="nama">{{pejabat.nama}}</div>
+  <div class="nip">{{nipLabel}} {{pejabat.nip}}</div>
+</div>

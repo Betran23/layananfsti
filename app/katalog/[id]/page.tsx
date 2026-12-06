@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowUpRight, Ticket, FileText, Clock, Wallet, PackageCheck, ListChecks, MessageCircle, Workflow } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Ticket, FileText, Clock, Wallet, PackageCheck, ListChecks, MessageCircle, Workflow } from 'lucide-react';
 import MainLayout from '@/components/layout/MainLayout';
 import PageHeader from '@/components/ui/PageHeader';
 import { aksiTipe } from '@/components/layanan/LayananItem';
@@ -108,10 +108,17 @@ export default async function DetailLayanan({ params }: { params: Promise<{ id: 
         jejak={[{ label: 'Katalog', href: '/katalog' }, { label: l.nama }]}
       >
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={l.url} target="_blank" rel="noopener noreferrer" className="tombol-sorot px-5 py-3 text-base">
-            {aksiTipe[l.tipe]} {berformulir ? 'sekarang' : ''}
-            <ArrowUpRight className="h-5 w-5" />
-          </a>
+          {l.url.startsWith('/') ? (
+            <Link href={l.url} className="tombol-sorot px-5 py-3 text-base">
+              {aksiTipe[l.tipe]} {berformulir ? 'sekarang' : ''}
+              <ArrowRight className="h-5 w-5" />
+            </Link>
+          ) : (
+            <a href={l.url} target="_blank" rel="noopener noreferrer" className="tombol-sorot px-5 py-3 text-base">
+              {aksiTipe[l.tipe]} {berformulir ? 'sekarang' : ''}
+              <ArrowUpRight className="h-5 w-5" />
+            </a>
+          )}
           {berformulir && (
             <Link href="/tracking" className="tombol rounded-xl bg-white/10 px-5 py-3 text-base text-white hover:bg-white/20">
               <Ticket className="h-5 w-5" /> Cek status

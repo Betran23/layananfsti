@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Surat Keterangan Aktif Studi</title>
+<style>
+{{{baseCss}}}
+/* ---- halaman Indonesia ---- */
+.pid{--w:160.2mm;--name-gap:43.65pt;--name-lh:15.9pt}
+.pid .judul{margin-top:15.75pt;line-height:14.7pt}
+.pid .a1{margin-top:15.15pt;line-height:15.2pt}
+.pid .ra{margin-top:15.4pt;line-height:15.2pt;--lab:40mm}
+.pid .pa{margin-top:14.9pt;line-height:15.2pt}
+.pid .rb{margin-top:30.4pt;line-height:15.2pt;--lab:40.2mm}
+.pid .pd{margin-top:30.1pt;line-height:15.2pt}
+.pid .ttd{margin-top:31.2pt}
+/* ---- halaman Inggris (judul ditengahkan di x = 119,8 mm -> --shift) ---- */
+.pen{--w:159.1mm;--name-gap:55.2pt;--name-lh:13.8pt}
+.pen .judul{margin-top:15.75pt;line-height:14.7pt;--shift:14.85mm}
+.pen .a1{margin-top:15.45pt;line-height:15.2pt}
+.pen .ra{margin-top:15.4pt;line-height:15.2pt;--lab:50.8mm}
+.pen .pa{margin-top:15.6pt;line-height:13.8pt}
+.pen .rb{margin-top:14.5pt;line-height:15.2pt;--lab:42.3mm}
+.pen .pd{margin-top:30.3pt;line-height:15.2pt}
+.pen .ttd{margin-top:31.1pt}
+</style></head><body>
+{{#if showId}}
+<div class="page pid">
+  {{> kop-id}}
+  <div class="isi">
+    <div class="judul"><div>SURAT KETERANGAN</div><div>Nomor : <b>{{nomor}}</b></div></div>
+    <div class="a1">Yang bertanda tangan di bawah ini :</div>
+    <div class="ra">
+      {{> row l="Nama" v=pejabat.nama}}
+      {{> row l="NIP" v=pejabat.nip}}
+      {{> row l="Pangkat, golongan" v=pejabat.pangkat}}
+      {{> row l="Jabatan" v=pejabat.jabatan}}
+    </div>
+    <p class="pa">Menerangkan dengan sebenarnya bahwa sampai dengan semester <b>{{semesterBerjalan}}</b> tahun akademik <b>{{tahunAkademik}}</b>, yang tersebut di bawah ini adalah <b>mahasiswa aktif</b> mengikuti perkuliahan di Institut Teknologi Kalimantan (ITK) :</p>
+    <div class="rb">
+      {{> row l="Nama" v=peserta.nama b=true}}
+      {{> row l="NIM" v=peserta.nim b=true}}
+      {{> row l="Program Studi" v=peserta.prodi b=true}}
+      {{> row l="Jurusan" v=peserta.jurusan b=true}}
+      {{> row l="Fakultas" v="Fakultas Sains dan Teknologi Informasi"}}
+      {{> row l="Strata" v="S1"}}
+      {{> row l="Angkatan" v=peserta.angkatan b=true}}
+      {{> row l="Semester" v=peserta.semester b=true}}
+    </div>
+    <p class="pd">Demikian surat keterangan ini dibuat untuk dipergunakan sebagai keperluan <b>untuk {{kebutuhan}}</b>.</p>
+    {{> ttd tanggal=tanggal jabatan=pejabat.jabatan nipLabel="NIP."}}
+  </div>
+</div>
+{{/if}}
+{{#if showEn}}
+<div class="page pen">
+  {{> kop-en}}
+  <div class="isi">
+    <div class="judul"><div>LETTER OF STATEMENT</div><div>Number : <b>{{en.nomor}}</b></div></div>
+    <div class="a1">The Undersigned below :</div>
+    <div class="ra">
+      {{> row l="Name" v=pejabat.nama}}
+      {{> row l="Employee ID" v=pejabat.nip}}
+      {{> row l="Rank and Classification" v=pejabat.pangkat}}
+      {{> row l="Position" v=pejabat.jabatanEn}}
+    </div>
+    <p class="pa">Hereby verify that the person below is an active student of Institut Teknologi Kalimantan, for academic period <b>{{en.periode}}</b>:</p>
+    <div class="rb">
+      {{> row l="Name" v=en.nama b=true}}
+      {{> row l="Student ID" v=en.nim b=true}}
+      {{> row l="Study Program" v=en.prodi b=true}}
+      {{> row l="Department" v=en.jurusan b=true}}
+      {{> row l="Faculty" v="Science and Information Technology"}}
+    </div>
+    <p class="pd">Thus, this letter is issued <b>to the {{en.kebutuhan}}</b>.</p>
+    {{> ttd tanggal=en.tanggal jabatan=(concat pejabat.jabatanEn ",") nipLabel="NIP"}}
+  </div>
+</div>
+{{/if}}
+</body></html>

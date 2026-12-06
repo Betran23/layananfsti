@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Surat Pengantar Magang</title>
+<style>
+{{{baseCss}}}
+.page{--w:163.4mm;--name-gap:43.55pt;--name-lh:15.9pt}
+.yth{margin-top:31.7pt}
+.p1,.p2,.p3{line-height:15.9pt}
+.p1{margin-top:29.7pt}
+.tbl{margin-top:6.85pt;--rh:7.8mm}
+.p2{margin-top:13.15pt}
+.p3{margin-top:11.9pt}
+.ttd{margin-top:37.05pt}
+</style></head><body>
+<div class="page">
+  {{> kop-id}}
+  <div class="isi">
+    <div class="meta">
+      <div>
+        <div class="kv"><span>Nomor</span><span>: <b>{{nomor}}</b></span></div>
+        <div class="kv"><span>Perihal</span><span>: Surat Pengantar Magang</span></div>
+      </div>
+      <div class="tgl">{{tanggal}}</div>
+    </div>
+
+    <div class="yth"><div>Yth. <b>{{mitra}}</b></div><div><b>{{br alamat}}</b></div></div>
+
+    <p class="p1">Sehubungan dengan surat saudara dengan nomor: <b>{{balasan.nomor}}</b> tertanggal <b>{{balasan.tanggal}}</b> perihal magang, dengan ini kami sampaikan terima kasih atas kesempatan magang yang diberikan kepada {{jumlahTeks}} orang mahasiswa kami untuk mengikuti program magang di <b>{{mitraMagang}}</b>. Adapun informasi mengenai mahasiswa yang dimaksud adalah sebagai berikut:</p>
+
+    <table class="tbl" style="width:161.6mm">
+      <colgroup><col style="width:10.3mm"><col style="width:48.6mm"><col style="width:20.9mm"><col style="width:31.7mm"><col style="width:50.1mm"></colgroup>
+      <tr><th>No.</th><th>Nama</th><th>NIM</th><th>Program Studi</th><th>Jurusan</th></tr>
+      {{#each peserta}}
+      <tr><td class="no">{{inc @index}}.</td><td class="l">{{nama}}</td><td>{{nim}}</td><td>{{prodi}}</td><td>{{jurusan}}</td></tr>
+      {{/each}}
+    </table>
+
+    <p class="p2">mahasiswa tersebut akan melakukan Magang di <b>{{mitraMagang}}</b> selama <b>{{totalBulan}}</b> bulan. Terhitung mulai pada tanggal <b>{{tanggalPelaksanaan}}</b>.</p>
+    <p class="p3">Atas perhatian dan kerjasama yang diberikan kami sampaikan terima kasih.</p>
+
+    {{> ttd tanggal=false jabatan=pejabat.jabatan nipLabel="NIP."}}
+  </div>
+</div>
+</body></html>

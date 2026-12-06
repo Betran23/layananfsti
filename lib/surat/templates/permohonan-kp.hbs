@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Permohonan Kerja Praktik</title>
+<style>
+{{{baseCss}}}
+/* Satu template, dua varian: 1 mahasiswa (blok data) / 2+ mahasiswa (tabel + narahubung).
+   Kelas .m aktif saat peserta lebih dari satu. */
+.page{--w:167.6mm;--name-gap:51.7pt;--name-lh:13.8pt}
+.page.m{--name-gap:43.55pt;--name-lh:15.9pt}
+.yth{margin-top:27.4pt}
+.p1,.p2,.p3{line-height:15.9pt}
+.p1{margin-top:13.8pt}      .page.m .p1{margin-top:21.8pt}
+.p2{margin-top:7.8pt}
+.rows{margin-top:6.05pt;line-height:13.8pt;--lab:38.1mm}
+.tbl{margin-top:6.35pt;--rh:7.4mm;margin-left:.5mm}
+.p3{margin-top:12.45pt}      .page.m .p3{margin-top:16.7pt;line-height:13.8pt}
+.p4{margin-top:16.85pt;line-height:13.8pt}   .page.m .p4{margin-top:0}
+.ttd{margin-top:13.8pt}     .page.m .ttd{margin-top:27.7pt}
+</style></head><body>
+<div class="page{{#if multi}} m{{/if}}">
+  {{> kop-id}}
+  <div class="isi">
+    <div class="meta">
+      <div>
+        <div class="kv"><span>Nomor</span><span>: <b>{{nomor}}</b></span></div>
+        <div class="kv"><span>Lampiran</span><span>: {{lampiran}}</span></div>
+        <div class="kv"><span>Perihal</span><span>: Permohonan Kerja Praktik</span></div>
+      </div>
+      <div class="tgl">{{tanggal}}</div>
+    </div>
+
+    <div class="yth"><div>Yth. <b>{{mitra}}</b></div><div><b>{{br alamat}}</b></div></div>
+
+    <p class="p1">Salah satu program pendidikan pada Program Studi {{p1.prodi}}, Jurusan {{jurusanSurat}}, Fakultas Sains dan Teknologi Informasi (FSTI) adalah Kerja Praktik mahasiswa. Kerja Praktik tersebut dilakukan di suatu perusahaan atau instansi tertentu sebagai latihan pengembangan diri dengan mengaplikasikan ilmu yang telah dipelajari melalui perkuliahan dan meningkatkan keterampilan mahasiswa.</p>
+    <p class="p2">Melalui surat ini, kami mengajukan permohonan untuk pelaksanaan Kerja Praktik di <b>{{mitraKP}}</b> selama <b>{{totalBulan}}</b> bulan terhitung mulai pada tanggal <b>{{tanggalPelaksanaan}}</b>, bagi {{jumlahTeks}} orang mahasiswa kami yang berada dalam tahap pendidikan sarjana, yaitu :</p>
+
+    {{#if multi}}
+    <table class="tbl" style="width:170mm">
+      <colgroup><col style="width:9.2mm"><col style="width:44.1mm"><col style="width:22.2mm"><col style="width:32.1mm"><col style="width:62.4mm"></colgroup>
+      <tr><th>No.</th><th>Nama</th><th>NIM</th><th>Program Studi</th><th>Jurusan</th></tr>
+      {{#each peserta}}
+      <tr><td class="no">{{inc @index}}.</td><td class="l">{{nama}}</td><td>{{nim}}</td><td>{{prodi}}</td><td>{{jurusan}}</td></tr>
+      {{/each}}
+    </table>
+    <p class="p3">Selanjutnya kami memohon konfirmasi dari Bapak/Ibu atas kesediaan menerima mahasiswa kami untuk melaksanakan Kerja Praktik melalui kontak mahasiswa yang bersangkutan paling lambat <b>{{tenggat}}</b>. Adapun narahubung yang dapat dihubungi adalah Sdr. <b>{{narahubung.nama}}</b> <b>{{narahubung.hp}}</b> email <b>{{narahubung.email}}</b>.</p>
+    {{else}}
+    <div class="rows">
+      {{> row l="Nama" v=p1.nama b=true t=true}}
+      {{> row l="NIM" v=p1.nim b=true t=true}}
+      {{> row l="Program Studi" v=p1.prodi b=true t=true}}
+      {{> row l="Jurusan" v=p1.jurusan b=true t=true}}
+      {{> row l="No Hp" v=p1.hp b=true t=true}}
+      {{> row l="Email" v=p1.email b=true t=true}}
+    </div>
+    <p class="p3">Selanjutnya kami memohon konfirmasi dari Bapak/Ibu atas kesediaan menerima mahasiswa kami untuk melaksanakan Kerja Praktik melalui kontak mahasiswa yang bersangkutan paling lambat <b>{{tenggat}}</b>.</p>
+    {{/if}}
+
+    <p class="p4">Demikian surat permohonan ini kami sampaikan, atas kerjasama dan perhatian yang diberikan kami sampaikan terimakasih.</p>
+
+    {{> ttd tanggal=false jabatan=pejabat.jabatan nipLabel="NIP."}}
+  </div>
+</div>
+</body></html>

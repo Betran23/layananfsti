@@ -1,0 +1,10 @@
+{
+  "nomor": "4567/IT10.1/AK.05/2026",
+  "tanggal": "5 Desember 2026",
+  "mitra": "Kepala PT. Contoh Mitra",
+  "alamat": "Jl. Contoh No. 1, Balikpapan, Kalimantan Timur",
+  "peserta": { "nama": "Betran", "nim": "10231023", "prodi": "Sistem Informasi", "jurusan": "Teknik Elektro, Informatika, dan Bisnis (JTEIB)", "hp": "081238644256", "email": "10231023@student.itk.ac.id", "judulTA": "Perancangan Sistem Informasi Pengelolaan Arsip Digital" },
+  "mitraTA": "PT. Contoh Mitra",
+  "totalBulan": "2 (dua)",
+  "tanggalPelaksanaan": "4 Januari 2027"
+}

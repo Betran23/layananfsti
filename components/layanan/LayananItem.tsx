@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, FileText, Download, Monitor, FolderOpen } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, FileText, Download, Monitor, FolderOpen } from 'lucide-react';
 import { Layanan, TIPE_LABEL, TipeLayanan } from '@/data/layanan';
 
 export const ikonTipe: Record<TipeLayanan, typeof FileText> = {
@@ -38,10 +38,17 @@ const LayananItem = ({ l, konteks }: { l: Layanan; konteks?: string }) => {
         <Link href={`/katalog/${l.id}`} className="tombol-garis px-3.5 py-2">
           Detail
         </Link>
-        <a href={l.url} target="_blank" rel="noopener noreferrer" className="tombol-utama px-3.5 py-2">
-          {aksiTipe[l.tipe]}
-          <ArrowUpRight className="h-4 w-4" />
-        </a>
+        {l.url.startsWith('/') ? (
+          <Link href={l.url} className="tombol-utama px-3.5 py-2">
+            {aksiTipe[l.tipe]}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        ) : (
+          <a href={l.url} target="_blank" rel="noopener noreferrer" className="tombol-utama px-3.5 py-2">
+            {aksiTipe[l.tipe]}
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        )}
       </div>
     </li>
   );

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Permohonan Magang</title>
+<style>
+{{{baseCss}}}
+/* Surat ini memakai spasi paragraf 19pt (lebih renggang dari surat lain) */
+.page{--w:167.6mm;--name-gap:49.1pt;--name-lh:19pt}
+.yth{margin-top:27.4pt}
+.p1,.p2,.p3,.p4{line-height:19pt}
+.p1{margin-top:30.15pt}
+.p2{margin-top:8.2pt}
+.rows{margin-top:8pt;line-height:13.8pt;--lab:38.1mm}
+.p3{margin-top:9.2pt}
+.p4{margin-top:12.1pt}
+.ttd{margin-top:10.5pt}
+</style></head><body>
+<div class="page">
+  {{> kop-id}}
+  <div class="isi">
+    <div class="meta">
+      <div>
+        <div class="kv"><span>Nomor</span><span>: <b>{{nomor}}</b></span></div>
+        <div class="kv"><span>Perihal</span><span>: Permohonan Magang</span></div>
+      </div>
+      <div class="tgl">{{tanggal}}</div>
+    </div>
+
+    <div class="yth"><div>Yth. <b>{{mitra}}</b></div><div><b>{{br alamat}}</b></div></div>
+
+    <p class="p1">Salah satu program pendidikan pada Program Studi {{peserta.prodi}}, Jurusan {{jurusanSurat}} ({{jurusanSingkat}}), Fakultas Sains dan Teknologi Informasi (FSTI) adalah Magang mahasiswa. Magang tersebut dilakukan di suatu perusahaan atau instansi tertentu sebagai latihan pengembangan ilmu dan keterampilan mahasiswa.</p>
+    <p class="p2">Melalui surat ini, dimohon kiranya dapat diberikan kesempatan bagi mahasiswa kami yang berada dalam tahap pendidikan sarjana, yaitu:</p>
+
+    <div class="rows">
+      {{> row l="Nama" v=peserta.nama b=true t=true}}
+      {{> row l="NIM" v=peserta.nim b=true t=true}}
+      {{> row l="Program Studi" v=peserta.prodi b=true t=true}}
+      {{> row l="Jurusan" v=peserta.jurusan b=true t=true}}
+      {{> row l="No Hp" v=peserta.hp b=true t=true}}
+      {{> row l="Email" v=peserta.email b=true t=true}}
+    </div>
+
+    <p class="p3">untuk melaksanakan Magang di <b>{{mitraMagang}}</b> selama <b>{{totalBulan}}</b> bulan terhitung mulai pada tanggal <b>{{tanggalPelaksanaan}}</b>. Selanjutnya kami mohon konfirmasi dari Bapak/Ibu atas kesediaan menerima mahasiswa kami untuk melaksanakan magang melalui kontak mahasiswa yang bersangkutan paling lambat <b>{{tenggat}}</b>.</p>
+    <p class="p4">Demikian permohonan ini kami sampaikan, atas perhatian dan kesempatan yang diberikan kami sampaikan terima kasih.</p>
+
+    {{> ttd tanggal=false jabatan=(concat pejabat.jabatan ",") nipLabel="NIP."}}
+  </div>
+</div>
+</body></html>

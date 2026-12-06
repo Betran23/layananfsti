@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Surat Pengantar Kerja Praktik</title>
+<style>
+{{{baseCss}}}
+.page{--w:171mm;--name-gap:43.85pt;--name-lh:15.9pt}
+.yth{margin-top:27.4pt}
+.p1,.p2,.p3,.p4{line-height:15.9pt}
+.p1{margin-top:31.7pt}
+.tbl{margin-top:6.95pt;--rh:7.8mm}
+.p2{margin-top:13.45pt}
+.p3{margin-top:11.9pt}
+.p4{margin-top:12.1pt}
+.ttd{margin-top:22.55pt}
+</style></head><body>
+<div class="page">
+  {{> kop-id}}
+  <div class="isi">
+    <div class="meta">
+      <div>
+        <div class="kv"><span>Nomor</span><span>: <b>{{nomor}}</b></span></div>
+        <div class="kv"><span>Perihal</span><span>: Surat Pengantar Kerja Praktik</span></div>
+      </div>
+      <div class="tgl">{{tanggal}}</div>
+    </div>
+
+    <div class="yth"><div>Yth. <b>{{mitra}}</b></div><div><b>{{br alamat}}</b></div></div>
+
+    <p class="p1">Sehubungan dengan surat saudara No: <b>{{balasan.nomor}}</b> tertanggal <b>{{balasan.tanggal}}</b> perihal dalam pokok surat, dengan ini kami sampaikan terima kasih atas kesempatan kerja praktik yang diberikan kepada {{jumlahTeks}} orang mahasiswa kami, yaitu :</p>
+
+    <table class="tbl" style="width:169mm">
+      <colgroup><col style="width:11.7mm"><col style="width:50.1mm"><col style="width:20.1mm"><col style="width:32.8mm"><col style="width:54.3mm"></colgroup>
+      <tr><th>No.</th><th>Nama</th><th>NIM</th><th>Program Studi</th><th>Jurusan</th></tr>
+      {{#each peserta}}
+      <tr><td class="no">{{inc @index}}.</td><td class="l">{{nama}}</td><td>{{nim}}</td><td>{{prodi}}</td><td>{{jurusan}}</td></tr>
+      {{/each}}
+    </table>
+
+    <p class="p2">yang akan melakukan Kerja Praktik di {{mitraKP}} selama {{totalBulan}} bulan terhitung mulai bulan <b>{{periode}}</b>.</p>
+    <p class="p3">Dengan ini pula kami mohon Saudara untuk memberikan bimbingan seperlunya, sehingga tujuan dari kerja praktik ini dapat tercapai dengan sebaik-baiknya.</p>
+    <p class="p4">Atas perhatian dan kerjasama yang diberikan kami sampaikan terima kasih.</p>
+
+    {{> ttd tanggal=false jabatan=pejabat.jabatan nipLabel="NIP."}}
+  </div>
+</div>
+</body></html>

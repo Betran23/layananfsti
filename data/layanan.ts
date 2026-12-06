@@ -64,12 +64,12 @@ const L = (l: Layanan) => l;
 export const layanan: Layanan[] = [
   // ───────────── S1 · Akademik · Surat & dokumen akademik
   L({ id: 'surat-pengantar', nama: 'Surat Pengantar', ringkas: 'Surat pengantar untuk keperluan administrasi mahasiswa.', url: 'https://forms.gle/TfydWAeGoFFQYdmR6', tipe: 'formulir' }),
-  L({ id: 'surat-aktif-studi', nama: 'Surat Keterangan Aktif Studi', ringkas: 'Keterangan bahwa mahasiswa masih aktif kuliah pada semester berjalan.', url: 'https://forms.gle/XG1TVHAG7cNkpKEG7', tipe: 'formulir' }),
+  L({ id: 'surat-aktif-studi', nama: 'Surat Keterangan Aktif Studi', ringkas: 'Keterangan bahwa mahasiswa masih aktif kuliah pada semester berjalan.', url: '/layanan-administrasi/ajukan?jenis=surat-aktif-studi', tipe: 'formulir' }),
   L({ id: 'skl', nama: 'Surat Keterangan Lulus (SKL)', ringkas: 'Keterangan lulus sementara sebelum ijazah terbit.', url: 'https://forms.gle/njqaU8cs81KwVHiJ9', tipe: 'formulir' }),
-  L({ id: 'dokumen-akademik', nama: 'Dokumen Akademik (Transkrip, KHS, FRS)', ringkas: 'Permohonan transkrip mata kuliah, KHS, dan FRS.', url: 'https://forms.gle/YbWMvtHvbgKAQPkS7', tipe: 'formulir' }),
+  L({ id: 'dokumen-akademik', nama: 'Dokumen Akademik (Transkrip, KHS, FRS)', ringkas: 'Permohonan transkrip mata kuliah, KHS, dan FRS.', url: '/layanan-administrasi/ajukan?jenis=dokumen-akademik', tipe: 'formulir' }),
   L({ id: 'dispensasi', nama: 'Dispensasi Perkuliahan', ringkas: 'Izin tidak mengikuti perkuliahan karena kegiatan atau alasan tertentu.', url: 'https://docs.google.com/forms/d/1KgPpebd-SnQsAbTCvkn27H4JNBXS_05Amfd2kUw6YUA/viewform', tipe: 'formulir' }),
   L({ id: 'pengunduran-diri', nama: 'Pengunduran Diri', ringkas: 'Permohonan mengundurkan diri sebagai mahasiswa.', url: 'https://docs.google.com/forms/d/e/1FAIpQLSdgfezuRykiiFUqAqTE7ZnvtYFX-UhFuYfeD0WtULXBRPme6w/viewform', tipe: 'formulir' }),
-  L({ id: 'legalisasi', nama: 'Legalisasi Dokumen', ringkas: 'Legalisasi KHS, transkrip sementara, SKL, KTM, FRS, surat aktif studi, dan sertifikat akreditasi.', url: 'https://forms.gle/Z7FiBx4B2zMRuUGQ7', tipe: 'formulir' }),
+  L({ id: 'legalisasi', nama: 'Legalisasi Dokumen', ringkas: 'Legalisasi KHS, transkrip sementara, SKL, KTM, FRS, surat aktif studi, dan sertifikat akreditasi.', url: '/layanan-administrasi/ajukan?jenis=legalisasi-dokumen', tipe: 'formulir' }),
   L({ id: 'template-formulir-akademik', nama: 'Template Formulir Akademik Mahasiswa', ringkas: 'Kumpulan format surat dan formulir akademik.', url: 'https://s.itk.ac.id/templateformulir', tipe: 'template' }),
 
   // ───────────── S1 · Akademik · Perubahan mata kuliah & FRS
@@ -81,8 +81,8 @@ export const layanan: Layanan[] = [
 
   // ───────────── S1 · Akademik · Kerja Praktik
   L({ id: 'kp-daftar', nama: 'Pendaftaran Kerja Praktik', ringkas: 'Pendaftaran awal kerja praktik.', url: 'https://docs.google.com/forms/d/e/1FAIpQLSdq1GExnTNwAodG_NbZTskZE0SUZDycsArf7_2ybU2Qa61R4w/viewform', tipe: 'formulir' }),
-  L({ id: 'kp-sebelum', nama: 'Pendaftaran Sebelum Diterima KP', ringkas: 'Pengajuan surat sebelum mendapat penerimaan dari instansi KP.', url: 'https://forms.gle/XLPQbtTQatE4dgYN7', tipe: 'formulir' }),
-  L({ id: 'kp-sesudah', nama: 'Pendaftaran Setelah Diterima KP', ringkas: 'Pelaporan setelah diterima di instansi KP.', url: 'https://forms.gle/nQ85jfeA9L39NstL8', tipe: 'formulir' }),
+  L({ id: 'kp-sebelum', nama: 'Pendaftaran Sebelum Diterima KP', ringkas: 'Pengajuan surat sebelum mendapat penerimaan dari instansi KP.', url: '/layanan-administrasi/ajukan?jenis=surat-pengantar-kp', tipe: 'formulir' }),
+  L({ id: 'kp-sesudah', nama: 'Pendaftaran Setelah Diterima KP', ringkas: 'Pelaporan setelah diterima di instansi KP.', url: '/layanan-administrasi/ajukan?jenis=kp-setelah-diterima', tipe: 'formulir' }),
   L({ id: 'kp-seminar', nama: 'Pendaftaran Seminar Kerja Praktik', ringkas: 'Pendaftaran jadwal seminar KP.', url: 'https://forms.gle/KWrKUTqQG5uWbPQW6', tipe: 'formulir' }),
   L({ id: 'upload-hasil', nama: 'Upload Formulir Hasil Mahasiswa', ringkas: 'Unggah formulir hasil seminar/sidang (KP, magang, dan TA).', url: 'https://docs.google.com/forms/d/e/1FAIpQLSfdRvocwHRo7F1EPPNjZVMYEK8oQzRlLB4WPx5Cx-8kCjphpw/viewform', tipe: 'formulir' }),
 
@@ -107,7 +107,7 @@ export const layanan: Layanan[] = [
   L({ id: 'uang-muka-kegiatan', nama: 'Pengajuan Uang Muka Kegiatan', ringkas: 'Pengajuan uang muka untuk pelaksanaan kegiatan.', url: 'https://docs.google.com/forms/d/e/1FAIpQLSfpuV0Yb-fOfhfl5hhhVbsUfFW2pUb6LONB4TPGPCKh6ZpchQ/viewform', tipe: 'formulir' }),
 
   // ───────────── S1 · Kemahasiswaan
-  L({ id: 'surat-rekomendasi', nama: 'Surat Rekomendasi Kegiatan/Beasiswa', ringkas: 'Rekomendasi fakultas untuk kegiatan, beasiswa, atau keperluan lain.', url: 'https://docs.google.com/forms/d/1nTZZM4hKMTcFOenFbIOUBrnCyaRLqzlifiDx6QAZEO0/viewform', tipe: 'formulir' }),
+  L({ id: 'surat-rekomendasi', nama: 'Surat Rekomendasi Kegiatan/Beasiswa', ringkas: 'Rekomendasi fakultas untuk kegiatan, beasiswa, atau keperluan lain.', url: '/layanan-administrasi/ajukan?jenis=surat-rekomendasi', tipe: 'formulir' }),
   L({ id: 'nomor-sertifikat', nama: 'Nomor Sertifikat Kegiatan Mahasiswa', ringkas: 'Permohonan nomor resmi untuk sertifikat kegiatan.', url: 'https://docs.google.com/forms/d/1youLu99r0g6uLTEAgX8rNJF5t3b8id-MKk6KsPi_nko/viewform', tipe: 'formulir' }),
   L({ id: 'ttd-proposal', nama: 'Tanda Tangan (TTD) Dekanat', ringkas: 'Permohonan tanda tangan Dekan/Wakil Dekan untuk proposal, dokumen kegiatan, atau dokumen lain.', url: 'https://forms.gle/aiYkVXLen6jThVJf8', tipe: 'formulir' }),
   L({ id: 'surat-tugas-mahasiswa', nama: 'Surat Tugas Mahasiswa', ringkas: 'Surat tugas untuk mahasiswa yang mewakili fakultas/kampus.', url: 'https://forms.gle/7pDSng1cQVmvyWEP9', tipe: 'formulir' }),

@@ -1,0 +1,16 @@
+{
+  "nomor": "7890/IT10.1/AK.05/2026",
+  "tanggal": "5 Desember 2026",
+  "lampiran": "1 (satu) set proposal",
+  "mitra": "Direktur PT. Bintang Indayu Gelimang",
+  "alamat": "Jl. Contoh No. 2, Balikpapan",
+  "mitraKP": "PT. Bintang Indayu Gelimang",
+  "totalBulan": "2 (dua)",
+  "tanggalPelaksanaan": "6 Juli 2026",
+  "tenggat": "30 Juni 2026",
+  "peserta": [
+    { "nama": "Peserta Satu", "nim": "10231001", "prodi": "Fisika", "jurusan": "Sains dan Analitika Data", "hp": "081200000001", "email": "10231001@student.itk.ac.id" },
+    { "nama": "Peserta Dua",  "nim": "10231002", "prodi": "Fisika", "jurusan": "Sains dan Analitika Data", "hp": "081200000002", "email": "10231002@student.itk.ac.id" }
+  ],
+  "narahubung": { "nama": "Peserta Satu", "hp": "081200000001", "email": "10231001@student.itk.ac.id" }
+}

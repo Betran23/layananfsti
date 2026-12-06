@@ -1,0 +1,21 @@
+{
+  "nomor": "5678/IT10.1/AK.05/2026",
+  "tanggal": "5 Desember 2026",
+  "mitra": "Kepala PT. Kaltim Prima Coal",
+  "alamat": "M1 Building Mine Site, Swarga Bara,\nSangatta Utara, East Kutai Regency, East Kalimantan 75683, Indonesia",
+  "balasan": {
+    "nomor": "KPC/HR/123/2026",
+    "tanggal": "1 Desember 2026"
+  },
+  "mitraMagang": "PT. Kaltim Prima Coal",
+  "peserta": [
+    {
+      "nama": "Betran",
+      "nim": "10231023",
+      "prodi": "Sistem Informasi",
+      "jurusan": "Teknik Elektro, Informatika, dan Bisnis (JTEIB)"
+    }
+  ],
+  "totalBulan": "3 (tiga)",
+  "tanggalPelaksanaan": "4 Januari 2027"
+}
