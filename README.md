@@ -132,10 +132,12 @@ Notifikasi persetujuan: ikon lonceng di header menampilkan jumlah aktivitas baru
 
 Surat resmi memakai template HTML/CSS presisi di `lib/surat/templates` (A4, Times New Roman 12pt, margin kiri 25,4 mm, kop dan tanda tangan sesuai ukuran PDF acuan di `public/surat-layanan`). Pratinjau dan PDF memakai HTML yang sama, jadi hasil unduhan identik dengan tampilan.
 
-- Jenis yang sudah punya template presisi: Surat Rekomendasi, Surat Keterangan Aktif Studi, Permohonan KP, Pengantar KP.
+- Jenis yang punya template presisi (semua layanan): Surat Rekomendasi, Surat Keterangan Aktif Studi, Permohonan KP, Pengantar KP, Permohonan Dokumen Akademik, Permohonan Legalisasi Dokumen.
+- Variabel template (`{{...}}`) dan data yang dikirim `lib/surat/render.ts` harus cocok; kalau nama variabel berbeda, isian tercetak kosong tanpa error. Periksa dengan `grep -o '{{[^}]*}}' lib/surat/templates/<jenis>.hbs` lalu bandingkan dengan fungsi `data<Jenis>()`.
 - Pratinjau admin: `GET /api/surat-html/[id]` (semua status untuk admin, `siap_diunduh` untuk publik).
 - Unduh PDF: `POST /api/surat-pdf/[id]` (Puppeteer, ukuran & margin dari CSS template).
 - Isi surat dipetakan dari permohonan di `lib/surat/render.ts`; pejabat WD1/Dekan ditetapkan di sana.
+- Formulir Surat Rekomendasi meminta IPK, penyelenggara, dan tanggal mulai pendaftaran (disimpan di `extraData` sebagai `ipk`, `mitraPenyelenggara`, `periode`); tanpa itu ketiganya tercetak `-`.
 
 ### Tanda Tangan Pejabat
 

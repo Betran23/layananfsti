@@ -68,6 +68,12 @@ interface CreateRequestBody {
   outputFormat?: 'digital_pdf' | 'cetak_hardcopy';
   copiesCount?: number;
   legalizationDocs?: string[];
+  /** Khusus Surat Rekomendasi. */
+  rekomendasiData?: {
+    ipk: string;
+    mitraPenyelenggara: string;
+    periode: string;
+  };
 }
 
 /**
@@ -131,6 +137,9 @@ export async function POST(req: Request) {
       outputFormat: body.outputFormat,
       copiesCount: body.copiesCount,
       legalizationDocs: body.legalizationDocs,
+      ipk: body.rekomendasiData?.ipk,
+      mitraPenyelenggara: body.rekomendasiData?.mitraPenyelenggara,
+      periode: body.rekomendasiData?.periode,
     };
 
     const created = await prisma.letterRequest.create({

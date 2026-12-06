@@ -88,6 +88,11 @@ function AjukanSuratContent() {
   const [outputFormat, setOutputFormat] = useState<'digital_pdf' | 'cetak_hardcopy'>('digital_pdf');
   const [copiesCount, setCopiesCount] = useState(1);
 
+  // Khusus Surat Rekomendasi — tercetak di badan surat.
+  const [ipk, setIpk] = useState('');
+  const [mitraPenyelenggara, setMitraPenyelenggara] = useState('');
+  const [periodeRekomendasi, setPeriodeRekomendasi] = useState('');
+
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedTicket, setSubmittedTicket] = useState<string | null>(null);
@@ -109,6 +114,11 @@ function AjukanSuratContent() {
     }
     if ((serviceType === 'dokumen-akademik' || serviceType === 'legalisasi-dokumen') && academicDocTypes.length === 0) {
       errs.academicDocTypes = 'Pilih minimal satu jenis dokumen akademik yang diajukan';
+    }
+    if (serviceType === 'surat-rekomendasi') {
+      if (!ipk.trim()) errs.ipk = 'IPK wajib diisi';
+      if (!mitraPenyelenggara.trim()) errs.mitraPenyelenggara = 'Penyelenggara wajib diisi';
+      if (!periodeRekomendasi.trim()) errs.periodeRekomendasi = 'Tanggal mulai pendaftaran wajib diisi';
     }
     if (!purpose.trim()) errs.purpose = 'Keperluan permohonan surat/dokumen wajib diisi';
     if (!whatsapp.trim()) errs.whatsapp = 'Nomor WhatsApp wajib diisi';
@@ -147,6 +157,14 @@ function AjukanSuratContent() {
         targetSemester: serviceType === 'dokumen-akademik' ? targetSemester : undefined,
         outputFormat,
         copiesCount,
+        rekomendasiData:
+          serviceType === 'surat-rekomendasi'
+            ? {
+                ipk: ipk.trim(),
+                mitraPenyelenggara: mitraPenyelenggara.trim(),
+                periode: periodeRekomendasi.trim(),
+              }
+            : undefined,
       });
 
       setSubmittedTicket(newReq.ticketNumber);
@@ -666,6 +684,61 @@ function AjukanSuratContent() {
                                 <option value="cetak_hardcopy">Cap Basah Stempel Fisik (Ambil di TU)</option>
                               </select>
                             </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {serviceType === 'surat-rekomendasi' && (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-primary-50/50 p-4 rounded-xl border border-primary-200">
+                          <div>
+                            <label className="block text-xs font-semibold text-gray-700 mb-1">
+                              IPK Terakhir *
+                            </label>
+                            <input
+                              type="text"
+                              inputMode="decimal"
+                              value={ipk}
+                              onChange={(e) => setIpk(e.target.value)}
+                              placeholder="3,75"
+                              className={`w-full p-2.5 rounded-lg border text-sm ${
+                                errors.ipk ? 'border-red-500' : 'border-gray-300'
+                              }`}
+                            />
+                            {errors.ipk && <p className="text-xs text-red-500 mt-1">{errors.ipk}</p>}
+                          </div>
+                          <div>
+                            <label className="block text-xs font-semibold text-gray-700 mb-1">
+                              Penyelenggara *
+                            </label>
+                            <input
+                              type="text"
+                              value={mitraPenyelenggara}
+                              onChange={(e) => setMitraPenyelenggara(e.target.value)}
+                              placeholder="Contoh: Kementerian Pendidikan Tinggi"
+                              className={`w-full p-2.5 rounded-lg border text-sm ${
+                                errors.mitraPenyelenggara ? 'border-red-500' : 'border-gray-300'
+                              }`}
+                            />
+                            {errors.mitraPenyelenggara && (
+                              <p className="text-xs text-red-500 mt-1">{errors.mitraPenyelenggara}</p>
+                            )}
+                          </div>
+                          <div>
+                            <label className="block text-xs font-semibold text-gray-700 mb-1">
+                              Tanggal Mulai Pendaftaran *
+                            </label>
+                            <input
+                              type="text"
+                              value={periodeRekomendasi}
+                              onChange={(e) => setPeriodeRekomendasi(e.target.value)}
+                              placeholder="1 Januari 2027"
+                              className={`w-full p-2.5 rounded-lg border text-sm ${
+                                errors.periodeRekomendasi ? 'border-red-500' : 'border-gray-300'
+                              }`}
+                            />
+                            {errors.periodeRekomendasi && (
+                              <p className="text-xs text-red-500 mt-1">{errors.periodeRekomendasi}</p>
+                            )}
                           </div>
                         </div>
                       )}

@@ -58,6 +58,12 @@ export interface LetterRequest {
   outputFormat?: 'digital_pdf' | 'cetak_hardcopy';
   copiesCount?: number;
   legalizationDocs?: string[];
+  /** Khusus Surat Rekomendasi: data yang tercetak di badan surat. */
+  rekomendasiData?: {
+    ipk: string;
+    mitraPenyelenggara: string;
+    periode: string;
+  };
   status: LetterStatus;
   statusLabel: string;
   createdAt: string;

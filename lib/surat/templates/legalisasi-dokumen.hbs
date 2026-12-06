@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Permohonan Legalisasi Dokumen Akademik</title>
+<style>
+{{{baseCss}}}
+/* Semua angka jarak diukur agar muat satu halaman A4. */
+.page{--w:162mm;--name-gap:43.65pt;--name-lh:15.9pt}
+.judul{margin-top:15.75pt;line-height:14.7pt}
+.a1{margin-top:15.15pt;line-height:15.2pt}
+.ra{margin-top:15.4pt;line-height:15.2pt;--lab:40mm}
+.pa{margin-top:14.9pt;line-height:15.2pt}
+.rb{margin-top:14.9pt;line-height:15.2pt;--lab:40.2mm}
+.pc{margin-top:14.9pt;line-height:15.2pt}
+.tbl{margin-top:6.6pt;--rh:7.6mm}
+.rd{margin-top:14.9pt;line-height:15.2pt;--lab:44mm}
+.pd{margin-top:14.9pt;line-height:15.2pt}
+.ttd{margin-top:24.6pt}
+</style></head><body>
+<div class="page">
+  {{> kop-id}}
+  <div class="isi">
+    <div class="judul">
+      <div class="b u">SURAT PERMOHONAN LEGALISASI</div>
+      <div class="b u">DOKUMEN AKADEMIK</div>
+      <div>Nomor : <b>{{nomor}}</b></div>
+    </div>
+
+    <div class="a1">Yang bertanda tangan di bawah ini :</div>
+    <div class="ra">
+      {{> row l="Nama" v=pejabat.nama}}
+      {{> row l="NIP" v=pejabat.nip}}
+      {{> row l="Pangkat, golongan" v=pejabat.pangkat}}
+      {{> row l="Jabatan" v=pejabat.jabatan}}
+    </div>
+
+    <p class="pa">Dengan ini mengajukan permohonan legalisasi dokumen akademik bagi mahasiswa Fakultas Sains dan Teknologi Informasi yang tersebut di bawah ini :</p>
+    <div class="rb">
+      {{> row l="Nama" v=peserta.nama b=true}}
+      {{> row l="NIM" v=peserta.nim b=true}}
+      {{> row l="Program Studi" v=peserta.prodi b=true}}
+      {{> row l="Jurusan" v=peserta.jurusan b=true}}
+      {{> row l="Fakultas" v="Fakultas Sains dan Teknologi Informasi"}}
+      {{> row l="Strata" v="S1"}}
+      {{> row l="Semester" v=peserta.semester b=true}}
+      {{> row l="Tahun Akademik" v=peserta.tahunAkademik b=true}}
+    </div>
+
+    <p class="pc">Adapun berkas yang dimohonkan untuk dilegalisasi adalah sebagai berikut :</p>
+    <table class="tbl" style="width:162mm">
+      <colgroup><col style="width:12mm"><col style="width:150mm"></colgroup>
+      <tr><th>No.</th><th>Jenis Dokumen</th></tr>
+      {{#each dokumen}}
+      <tr><td class="no">{{inc @index}}.</td><td class="l">{{this}}</td></tr>
+      {{/each}}
+    </table>
+
+    <div class="rd">
+      {{> row l="Format Luaran" v=formatLuaran}}
+      {{> row l="Jumlah Salinan" v=salinan}}
+    </div>
+
+    <p class="pd">Demikian surat permohonan ini disampaikan untuk dipergunakan sebagai keperluan <b>{{kebutuhan}}</b>. Atas perhatian dan bantuan yang diberikan kami sampaikan terima kasih.</p>
+
+    {{> ttd tanggal=tanggal jabatan=pejabat.jabatan nipLabel="NIP."}}
+  </div>
+</div>
+</body></html>

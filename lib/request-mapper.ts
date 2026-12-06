@@ -15,6 +15,9 @@ export interface ExtraData {
   outputFormat?: 'digital_pdf' | 'cetak_hardcopy';
   copiesCount?: number;
   legalizationDocs?: string[];
+  ipk?: string;
+  mitraPenyelenggara?: string;
+  periode?: string;
 }
 
 export type RequestRow = Prisma.LetterRequestGetPayload<{
@@ -59,6 +62,13 @@ export function toLetterRequestDTO(row: RequestRow) {
     copiesCount: typeof extra.copiesCount === 'number' ? extra.copiesCount : undefined,
     legalizationDocs: Array.isArray(extra.legalizationDocs)
       ? (extra.legalizationDocs as string[])
+      : undefined,
+    rekomendasiData: row.letterType.code === 'surat-rekomendasi'
+      ? {
+          ipk: pickStr('ipk') ?? '',
+          mitraPenyelenggara: pickStr('mitraPenyelenggara') ?? '',
+          periode: pickStr('periode') ?? '',
+        }
       : undefined,
     kpData: row.letterType.code === 'surat-pengantar-kp'
       ? {

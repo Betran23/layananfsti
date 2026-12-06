@@ -20,7 +20,13 @@ import { JURUSAN_PRODI, formatTanggalIndo, formatPeriodeIndo, hitungDurasiBulan,
 
 const TEMPLATE_DIR = path.join(process.cwd(), 'lib', 'surat', 'templates');
 
-export type JenisSurat = 'rekomendasi' | 'aktif-studi' | 'permohonan-kp' | 'pengantar-kp';
+export type JenisSurat =
+  | 'rekomendasi'
+  | 'aktif-studi'
+  | 'permohonan-kp'
+  | 'pengantar-kp'
+  | 'dokumen-akademik'
+  | 'legalisasi-dokumen';
 
 const KATA = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh'];
 
@@ -79,6 +85,9 @@ function durasiBulanTeks(mulai?: string, selesai?: string): string {
   return `${n} (${KATA[n] ?? n})`;
 }
 
+/** "1 (satu)" — jumlah peserta untuk kalimat template. */
+const jumlahTeks = (n: number) => `${n} (${KATA[n] ?? n})`;
+
 /** Prodi → nama jurusan resmi (sesuai config referensi). */
 function jurusanProdi(prodi: string): string {
   for (const [jurusan, daftar] of Object.entries(JURUSAN_PRODI)) {
@@ -134,19 +143,20 @@ function dataAktifStudi(request: LetterRequest, tanggal: string, pejabat: DataPe
 /** Peta permohonan → data template `rekomendasi`. */
 function dataRekomendasi(request: LetterRequest, tanggal: string, pejabat: DataPejabat) {
   const prodi = request.studyProgram;
+  const rek = request.rekomendasiData;
   return {
     nomor: request.letterNumber || '-',
     tanggal,
     peserta: {
       nama: request.fullName,
       nim: request.nim,
-      ipk: '-',
+      ipk: rek?.ipk || '-',
       prodi,
       jurusan: jurusanLengkap(prodi),
     },
     kebutuhan: request.purpose,
-    mitraPenyelenggara: '-',
-    periode: '-',
+    mitraPenyelenggara: rek?.mitraPenyelenggara || '-',
+    periode: rek?.periode || '-',
     ...konteksDasar(pejabat),
   };
 }
@@ -155,12 +165,13 @@ function dataRekomendasi(request: LetterRequest, tanggal: string, pejabat: DataP
 function dataPermohonanKp(request: LetterRequest, tanggal: string, pejabat: DataPejabat) {
   const kp = request.kpData;
   const prodi = request.studyProgram;
+  const jurusan = jurusanLengkap(prodi);
   const peserta = [
     {
       nama: request.fullName,
       nim: request.nim,
       prodi,
-      jurusan: jurusanLengkap(prodi),
+      jurusan,
       hp: request.whatsapp,
       email: request.email,
     },
@@ -170,7 +181,7 @@ function dataPermohonanKp(request: LetterRequest, tanggal: string, pejabat: Data
       nama: kp.pemohon2Nama,
       nim: kp.pemohon2Nim,
       prodi,
-      jurusan: jurusanLengkap(prodi),
+      jurusan,
       hp: '',
       email: '',
     });
@@ -178,10 +189,18 @@ function dataPermohonanKp(request: LetterRequest, tanggal: string, pejabat: Data
   return {
     nomor: request.letterNumber || '-',
     tanggal,
+    // Template punya dua varian: blok data untuk 1 mahasiswa, tabel + narahubung
+    // untuk 2 mahasiswa atau lebih. Semua variabel di bawah ini wajib ada;
+    // tanpa `p1`/`multi`/`jumlahTeks` isian peserta tercetak kosong.
+    lampiran: '-',
     mitra: kp?.mitraNama || '-',
     alamat: kp?.mitraAlamat || '-',
-    peserta,
     mitraKP: kp?.mitraNama || '-',
+    p1: peserta[0],
+    multi: peserta.length > 1,
+    peserta,
+    jumlahTeks: jumlahTeks(peserta.length),
+    jurusanSurat: jurusan,
     totalBulan: kp?.periodeMulai && kp?.periodeSelesai
       ? durasiBulanTeks(kp.periodeMulai, kp.periodeSelesai)
       : `${kp?.durasiBulan ?? 2} (dua)`,
@@ -226,6 +245,7 @@ function dataPengantarKp(request: LetterRequest, tanggal: string, pejabat: DataP
       tanggal: kp?.suratBalasanTanggal ? formatTanggalIndo(kp.suratBalasanTanggal) : '-',
     },
     peserta,
+    jumlahTeks: jumlahTeks(peserta.length),
     mitraKP: kp?.mitraNama || '-',
     totalBulan: kp?.periodeMulai && kp?.periodeSelesai
       ? durasiBulanTeks(kp.periodeMulai, kp.periodeSelesai)
@@ -237,12 +257,46 @@ function dataPengantarKp(request: LetterRequest, tanggal: string, pejabat: DataP
   };
 }
 
+/** Teks format luaran sesuai pilihan formulir. */
+const formatLuaranTeks = (format?: string) =>
+  format === 'cetak_hardcopy'
+    ? 'Cetak dengan cap basah (Tata Usaha FSTI)'
+    : 'Digital PDF (tanda tangan elektronik)';
+
+/** Data bersama surat permohonan dokumen akademik & legalisasi. */
+function dataDokumenAkademik(request: LetterRequest, tanggal: string, pejabat: DataPejabat) {
+  const prodi = request.studyProgram;
+  return {
+    nomor: request.letterNumber || '-',
+    tanggal,
+    peserta: {
+      nama: request.fullName,
+      nim: request.nim,
+      prodi,
+      jurusan: jurusanLengkap(prodi),
+      semester: request.semester,
+      tahunAkademik: request.academicYear,
+    },
+    // Formulir mengirim pilihan berkas di `academicDocTypes` untuk kedua layanan.
+    dokumen: request.academicDocTypes?.length
+      ? request.academicDocTypes
+      : ['(belum ada dokumen yang dipilih)'],
+    cakupan: request.targetSemester || '-',
+    formatLuaran: formatLuaranTeks(request.outputFormat),
+    salinan: `${request.copiesCount ?? 1} salinan`,
+    kebutuhan: request.purpose,
+    ...konteksDasar(pejabat),
+  };
+}
+
 /** Template + pejabat per jenis surat. */
 const PETA_SURAT: Record<JenisSurat, { template: string; pejabat: DataPejabat }> = {
   rekomendasi: { template: 'rekomendasi.hbs', pejabat: PEJABAT_DEKAN },
   'aktif-studi': { template: 'aktif-studi.hbs', pejabat: PEJABAT_WD1 },
   'permohonan-kp': { template: 'permohonan-kp.hbs', pejabat: PEJABAT_WD1 },
   'pengantar-kp': { template: 'pengantar-kp.hbs', pejabat: PEJABAT_WD1 },
+  'dokumen-akademik': { template: 'dokumen-akademik.hbs', pejabat: PEJABAT_WD1 },
+  'legalisasi-dokumen': { template: 'legalisasi-dokumen.hbs', pejabat: PEJABAT_WD1 },
 };
 
 /** Jenis surat berdasarkan tipe permohonan. */
@@ -256,6 +310,10 @@ export function jenisSuratDari(serviceType: string): JenisSurat | null {
       return 'pengantar-kp';
     case 'surat-rekomendasi':
       return 'rekomendasi';
+    case 'dokumen-akademik':
+      return 'dokumen-akademik';
+    case 'legalisasi-dokumen':
+      return 'legalisasi-dokumen';
     default:
       return null;
   }
@@ -299,13 +357,28 @@ async function tandaTanganUntuk(pejabat: DataPejabat): Promise<TandaTanganRender
  * karena pimpinan bisa saja mengesahkan surat yang default-nya milik pejabat lain.
  * Bila belum ada (draft), pakai default template.
  */
+/** Pejabat yang dikenal sistem, dicari lewat NIP. */
+const PEJABAT_DIKENAL: DataPejabat[] = [PEJABAT_DEKAN, PEJABAT_WD1];
+
 function pejabatEfektif(request: LetterRequest, bawaan: DataPejabat): DataPejabat {
   if (!request.signedBy || !request.signedNip) return bawaan;
-  const samaDenganBawaan = request.signedNip === bawaan.nip;
+
+  // Cocokkan NIP ke pejabat yang dikenal supaya pangkat/golongan dan jabatan
+  // bahasa Inggris tetap terisi walau penanda tangan berbeda dari default
+  // template (mis. Dekan mengesahkan surat yang biasanya ditandatangani WD1).
+  const dikenal = PEJABAT_DIKENAL.find((p) => p.nip === request.signedNip);
+  if (dikenal) {
+    return {
+      ...dikenal,
+      nama: request.signedBy,
+      jabatan: request.signedPosition || dikenal.jabatan,
+    };
+  }
+
   return {
     nama: request.signedBy,
     nip: request.signedNip,
-    pangkat: samaDenganBawaan ? bawaan.pangkat : '-',
+    pangkat: '-',
     jabatan: request.signedPosition || bawaan.jabatan,
     jabatanEn: bawaan.jabatanEn,
   };
@@ -346,6 +419,10 @@ export async function renderSuratHtml(
       break;
     case 'pengantar-kp':
       data = { ...dataPengantarKp(request, tanggal, pejabat), signature };
+      break;
+    case 'dokumen-akademik':
+    case 'legalisasi-dokumen':
+      data = { ...dataDokumenAkademik(request, tanggal, pejabat), signature };
       break;
   }
 
